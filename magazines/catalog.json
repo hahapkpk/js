@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27 05:44:04",
+  "updated_at": "2026-11-29 15:42:52",
   "sources": [
     {
       "id": "economist",
@@ -1646,19 +1646,36 @@
       "prefix": "TM/",
       "issues": [
         {
+          "date": "2026-12-07",
+          "files": {
+            "epub": {
+              "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
+              "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
+              "sha": "9ae949ce986f77f8845fdf170c55edcb4eb441ed",
+              "size": 63702247
+            },
+            "pdf": {
+              "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
+              "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
+              "sha": "d2ea208e212b1b6910af9ec3987599f890815305",
+              "size": 65943180
+            }
+          }
+        },
+        {
           "date": "2026-11-09",
           "files": {
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
-              "sha": "aa947b617f21c5cf43f9370167faebbdbd8be249",
-              "size": 19245562
+              "sha": "b5d707e421e26b23c94d2df743dd637f791cbbc0",
+              "size": 20732885
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
-              "sha": "1ce7ea365a6093e7d393fc1982b05550d968c0e8",
-              "size": 20906615
+              "sha": "d5fcc5a010b9a14f6742ef63843bc431446e8418",
+              "size": 22685961
             }
           }
         },
