@@ -1,8 +1,8 @@
-#!name=墨迹天气去广告·V10 神马开屏图片补漏版
-#!desc=2026-11-03 194 号日志定位：保留 V9 快速启动、京东/Tanx 204、图片与 MP4 精准处理，仅新增神马 content-understand-strategy.sm.cn/hc_antou 图片替换。已缓存广告需清理，V10 待实测。
+#!name=墨迹天气去广告·V11 开屏视频/全屏图补漏版
+#!desc=2026-12-07 195 号日志定位：京东/Tanx 竞价 204 拦截仍有效（28/28、16/16），但开屏仍展示两次；新增 cdn.moji.com/adoss 开屏视频、image.uczzd.cn 全屏开屏图、img-x.jd.com 京东卡片素材拦截，并修正 entrance/list 死规则。已缓存广告需清理，V11 待实测。
 #!author=hahapkpk
 #!homepage=https://github.com/hahapkpk/js
-#!tag=MoJiWeather,SmCreativeV10,2026-11-03
+#!tag=MoJiWeather,SplashV11,2026-12-07
 
 [Rule]
 # 2026-11-01 两轮冷启动抓包确认的第三方广告 SDK。
@@ -54,6 +54,31 @@ request if ${url} ~= /^https:\/\/a1\.alibabausercontent\.com\/prod\/feupload\/us
 # 注意：is_local=true 的开屏素材可能已缓存，这条网络拦截无法删除旧缓存。
 request if ${url} ~= /^https:\/\/content-understand-strategy\.sm\.cn\/hc_antou\/[^?]+\.(?:jpe?g|png|webp)(?:\?|$)/i then reject_img(200)
 
+# V11 (2026-12-07): 195 号日志（17:10-17:11，545 条）定位，结论如下。
+# 仍有效的：dsp-x.jd.com/adx/sdk 28 次、opehs.tanx.com/japi 16 次全部被 204 拦截；
+# 首次开屏请求直接失败（position=1，error_code=-1004，show_state=0）。
+# 但开屏仍展示了两次（17:10:33、17:10:53，show_state=1），因为开屏素材走了另外三条链路：
+# (1) cdn.moji.com/adoss/*.mp4：本次冷启动刚下载的两条开屏视频——
+# 1.77MB iPhone 18 Pro / A20 Pro 广告（1080x2340，5 秒，与配置 splashWaitTime=5 一致），
+# 1.92MB 大雪节气动画（750x1624）。V9 只拦了 a1.alibabausercontent.com，未覆盖 cdn.moji.com。
+# 注意：/adoss/ 同时放季节动画，拦整目录会连大雪动画一起去掉，只留静态开屏；
+# 两条都是 /adoss/<hash>.mp4，用 URL 无法区分广告与季节动画，只能先整目录拦。
+# (2) image.uczzd.cn/?id=...：17:10:46 下载的 1080x1920 全屏开屏图（QWEN-IMAGE 3D 动漫写真广告，605KB），
+# 7 秒后（17:10:53）开屏展示。UC 图床，只拦图片路径，不阻断整个域名。
+# (3) 墨迹自有广告平台（body_params_ad_platform=api）：开屏与信息流广告位 1/307/310/4021 的素材先缓存在本地
+# （is_local=true），本次 52 秒日志里没有任何一次下发记录——图 2 京东卡片
+# “京东【摄影摄像】精品疯抢”（position=310，ad_id 100010059623，素材 img-x.jd.com/1280_720_a1.jpg）
+# 全程没有产生一次图片请求。所以：网络规则拦不住已经缓存的卡片和横幅，必须先清缓存；
+# img-x 规则只防下次重新拉取。图 1 顶部“节气科普”轮播与图 3 抖音横幅的文案在整份日志里一个字都没有，
+# 同样是缓存内容，清缓存才能去掉。
+# 百度开屏本次无填充（mobads-logs rsplash 三条均为 adtype=no，preload 的视频是 2021 年过期素材且未下载），暂不处理。
+# 本条同样无法删除 APP 已经缓存的素材：更新脚本后务必在墨迹 App 内清理缓存（或卸载重装），
+# 否则缓存的京东卡片与两条横幅还会继续显示；只更新脚本不清缓存，等于没修。
+request if ${url} ~= /^https:\/\/cdn\.moji\.com\/adoss\/[^?]+\.mp4(?:\?|$)/i then reject(204)
+request if ${url} ~= /^https:\/\/cdn\.moji\.com\/adoss\/[^?]+\.(?:jpe?g|png|webp)(?:\?|$)/i then reject_img(200)
+request if ${url} ~= /^https:\/\/image\.uczzd\.cn\//i then reject_img(200)
+request if ${url} ~= /^https:\/\/img-x\.jd\.com\/1280_720/i then reject_img(200)
+
 
 # 2. 不再拦截飞卡接口。
 #    flyCard 返回的是二进制响应；flyCardMd JSON 有 md5 字段。
@@ -61,7 +86,12 @@ request if ${url} ~= /^https:\/\/content-understand-strategy\.sm\.cn\/hc_antou\/
 #    本版仅排查该变量，保持其他过滤规则不变。
 
 # 3. 保留上游针对入口、广告、社区和短视频的处理逻辑。
-response if ${url} ~= /^https?:\/\/.*api\.moji\.com\/json\/entrance\/list/i then response.json.jq(".entrance_region_res_list |= map(select(.region_name | IN(\"工具区\", \"我页面灯泡\", \"banner区\") | not))")
+# V11 修正：V10 的 entrance/list 过滤是死规则——它要删的 "工具区 / 我页面灯泡 / banner区"
+# 在真实返回里根本不存在。195 号日志里 "w" 页实际区域名是
+# "首页顶部banner9.0 / 首页中部banner / 首页顶部banner / 游戏电商入口 / 二楼运营推广位" 等，
+# 且本次返回里这些区域的 entrance_res_list 本来就是空的。
+# V11 按真实名字过滤（防服务端下次下发新的横幅），但这条改动本身去不掉当前已缓存的顶部轮播。
+response if ${url} ~= /^https?:\/\/.*api\.moji\.com\/json\/entrance\/list/i then response.json.jq(".entrance_region_res_list |= map(select((.region_name // \"\") | (contains(\"banner\") or contains(\"游戏电商\") or contains(\"推广位\")) | not))")
 request if ${url} ~= /^https?:\/\/.*api\.moji\.com\/shortvideo/i then reject(200, " ")
 request if ${url} ~= /^https?:\/\/.*api\.moji\.com\/json\/advertising_goods/i then reject(200, " ")
 request if ${url} ~= /^https?:\/\/.*api\.moji\.com\/forum/i then reject(200, " ")
@@ -69,4 +99,4 @@ request if ${url} ~= /^https?:\/\/.*api\.moji\.com\/user\/dynamic_v\d\/json\/som
 request if ${url} ~= /^https:\/\/tnc.*zijieapi\.com\/get_domains/i then reject(200, " ")
 
 [MITM]
-hostname = *.api.moji.com, tnc*-*.zijieapi.com, dsp-x.jd.com, opehs.tanx.com, img1.360buyimg.com, adlaunch.moji.com, img2.360buyimg.com, ilce.alicdn.com, a1.alibabausercontent.com, content-understand-strategy.sm.cn
+hostname = *.api.moji.com, tnc*-*.zijieapi.com, dsp-x.jd.com, opehs.tanx.com, img1.360buyimg.com, adlaunch.moji.com, img2.360buyimg.com, ilce.alicdn.com, a1.alibabausercontent.com, content-understand-strategy.sm.cn, cdn.moji.com, image.uczzd.cn, img-x.jd.com
