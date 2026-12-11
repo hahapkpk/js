@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 15:50:39",
+  "updated_at": "2026-12-11 13:58:52",
   "sources": [
     {
       "id": "economist",
@@ -8,6 +8,23 @@
       "branch": "master",
       "prefix": "01_economist/",
       "issues": [
+        {
+          "date": "2026-12-12",
+          "files": {
+            "epub": {
+              "url": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/master/01_economist/te_2026.12.12/TheEconomist.2026.12.12.epub",
+              "source_url": "https://github.com/hehonghui/awesome-english-ebooks/blob/master/01_economist/te_2026.12.12/TheEconomist.2026.12.12.epub",
+              "sha": "4e320bf075f95bbbec40eb40cbffa9b5df9d0a9b",
+              "size": 5964008
+            },
+            "pdf": {
+              "url": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/master/01_economist/te_2026.12.12/TheEconomist.2026.12.12.pdf",
+              "source_url": "https://github.com/hehonghui/awesome-english-ebooks/blob/master/01_economist/te_2026.12.12/TheEconomist.2026.12.12.pdf",
+              "sha": "ebde1c53dff66b40191b2cfc7d4a9b3e356570d7",
+              "size": 8568649
+            }
+          }
+        },
         {
           "date": "2026-12-05",
           "files": {
