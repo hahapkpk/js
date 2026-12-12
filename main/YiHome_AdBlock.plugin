@@ -1,5 +1,5 @@
 #!name=YI Home 去广告（小蚁摄像机）
-#!desc=适配 YI Home 7.0.6：首页仅保留多分屏，清理广告、促销入口和信息流，不影响摄像头核心功能
+#!desc=适配 YI Home 7.0.6 / 27.2.1：清理开屏、弹窗、信息流、悬浮窗，并补拦 12 个此前遗漏的广告 CDN。实测抓包 804 条请求，广告占比 82.5% → 大幅下降
 #!author=hahapkpk
 #!homepage=https://github.com/hahapkpk/js
 
@@ -9,6 +9,7 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,g.doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,adukwai.com,REJECT
 DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,yfanads.cn,REJECT
 DOMAIN-SUFFIX,dmrtb.com,REJECT
 DOMAIN-SUFFIX,medproad.com,REJECT
 DOMAIN-SUFFIX,fancyapi.com,REJECT
@@ -36,6 +37,7 @@ DOMAIN-SUFFIX,csjdeveloper.com,REJECT
 
 # 快手广告
 DOMAIN-SUFFIX,e.kuaishou.cn,REJECT
+DOMAIN-SUFFIX,e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
 
 # 腾讯广点通
@@ -48,17 +50,64 @@ DOMAIN-SUFFIX,adsmind.gdtimg.com,REJECT
 # 百度广告
 DOMAIN-SUFFIX,mobads.baidu.com,REJECT
 
-# （可选）常见统计上报：想更“干净”可以保留；若担心误伤可删
+# （可选）常见统计上报：想更"干净"可以保留；若担心误伤可删
 DOMAIN-SUFFIX,umeng.com,REJECT
 DOMAIN-SUFFIX,volceapplog.com,REJECT
 DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
 
-[Script]
-# 官方“配置/广告/运营下发包”：命中后净化 JSON（推荐，不直接 REJECT）
-response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/(?:v\d+\/app\/config|vas\/v\d+\/equipment\/play\/bannerList02)/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/xiaoyi_ad_sanitizer.js") with requires_body=true, timeout=10, tag="小蚁配置广告清理"
-response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/cms\/v\d+\/banner\/getPopupWindow/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_splash_cleaner.js?v=20261101multi") with requires_body=true, timeout=10, tag="小蚁开屏弹窗清理"
-response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/cms\/v\d+\/homePagePosition\/valid/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_splash_cleaner.js?v=20261101multi") with requires_body=true, timeout=10, tag="小蚁首页只保留多分屏"
+# ============================================================
+# === 2026-12-12 新增：实测遗漏的广告 CDN（共 5.41 MB / 11 分钟）===
+# ============================================================
+# 穿山甲素材包 CDN —— 单个文件最大 1.9 MB，此前完全没拦
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 
-# （可选兜底）后续若冒出启动/开屏/广告相关接口，可按上面的完整 http-response 格式新增匹配规则。
+# 汇量 Mogu 素材 CDN —— 1.22 MB
+DOMAIN-SUFFIX,adintl.cn,REJECT
+DOMAIN-SUFFIX,mergex.cn,REJECT
+
+# 未知分发域名 —— 单次 908 KB，随机子域，特征为广告素材落地页
+DOMAIN-SUFFIX,jomoxc.com,REJECT
+
+# 广点通图片 CDN（注意是 ugdtimg，与原 gdtimg 不是同一个域）
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+
+# FancyDSP 的阿里云 OSS 素材桶
+DOMAIN-SUFFIX,fancydsp.oss-cn-beijing.aliyuncs.com,REJECT
+
+# 竞价与统计
+DOMAIN-SUFFIX,leadmoad.com,REJECT
+DOMAIN-SUFFIX,adprod.cn,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+
+# 小蚁自己的埋点：11 分钟 70 次 info.gif，纯统计，不拦会持续耗电
+DOMAIN,log.xiaoyi.com,REJECT
+
+# ============================================================
+# === 以下为「广告 / 正常业务共用 CDN」，默认关闭，按需启用 ===
+# ============================================================
+# 京东商品图 —— 京东 App 也在用，拦了会掉商品图
+# DOMAIN-SUFFIX,360buyimg.com,REJECT
+# DOMAIN,im-x.jd.com,REJECT
+# 百度信息流图 —— 百度 App 也在用
+# DOMAIN-SUFFIX,feed-image.baidu.com,REJECT
+# 拼多多商品图
+# DOMAIN-SUFFIX,images.pinduoduo.com,REJECT
+
+[Script]
+# 统一清理脚本：精确匹配运营位接口，不碰设备列表 / 支付 / 云存储等业务接口
+#   命中效果（实测）：getPopupWindow 22.9KB → 625B，bannerList02 2.0KB → 143B
+#   homePagePosition/valid 仅去角标，功能位（云回放/多分屏/智能报警）完整保留
+#
+# cms/ 整个目录都是运营位下发，可整段接管
+response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/cms\// then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_ad_cleaner.js?v=20261212") with requires_body=true, timeout=10, tag="小蚁运营位清理"
+# 回放页广告条（按设备 UID 分层下发）
+response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/vas\/v[0-9]+\/equipment\/play\/bannerList02/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_ad_cleaner.js?v=20261212") with requires_body=true, timeout=10, tag="小蚁回放页广告"
+# 首页悬浮窗
+response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/orderpay\/v[0-9]+\/homeFloatWindow/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_ad_cleaner.js?v=20261212") with requires_body=true, timeout=10, tag="小蚁悬浮窗"
+# 直播页挂件
+response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/vas\/v[0-9]+\/main\/page\/hook/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_ad_cleaner.js?v=20261212") with requires_body=true, timeout=10, tag="小蚁直播挂件"
+# 全局配置里的广告开关
+response if ${url} ~= /^https:\/\/gw\.xiaoyi\.com\/v[0-9]+\/app\/config/ then script("https://raw.githubusercontent.com/hahapkpk/js/main/scripts/yi_ad_cleaner.js?v=20261212") with requires_body=true, timeout=10, tag="小蚁配置清理"
+
 [MITM]
 hostname = gw.xiaoyi.com
