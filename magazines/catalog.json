@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 13:58:52",
+  "updated_at": "2026-12-13 12:41:29",
   "sources": [
     {
       "id": "economist",
@@ -1685,13 +1685,13 @@
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
-              "sha": "71b06883b531471451b0373695d336e7163c14d1",
-              "size": 63878783
+              "sha": "5bee570d22b7d438575c0116b0884af11c362130",
+              "size": 63878810
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
-              "sha": "c228a4008d620ca352f020c13241fa0f6a97513a",
+              "sha": "bede0893ca7f6f31b741d09a328f23a2ebefe033",
               "size": 66072624
             }
           }
@@ -1702,13 +1702,13 @@
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
-              "sha": "7cb479c600dedec14ed651f735e02bc6e27a1a29",
-              "size": 20732804
+              "sha": "08f805e28c88f097e23178d5c9054c4c0e2178ab",
+              "size": 20732784
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
-              "sha": "46fe01d3c3776ce1e5c688b3609a774df85d33d4",
+              "sha": "d2d2d4ed180fdb5c6c716b95dba6fb2e7a5f0588",
               "size": 22637038
             }
           }
