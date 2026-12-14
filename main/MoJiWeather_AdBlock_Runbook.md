@@ -1,11 +1,13 @@
 # 墨迹天气（iOS）Loon 去广告与启动提速：故障档案 / 复现手册
 
-> **初版存档：2026-11-01** · **更新：2026-11-03** · **快速启动基线 V7（仍存在漏网广告）** · **新实验 V10（尚未实机验证）**；V9 仍有缓存开屏广告  
+> **初版存档：2026-11-01** · **更新：2026-12-14** · **现行实验 V12（同原 V10 订阅地址，待实机验证）** · **V7 为历史快速启动基线**  
 > **用途**：墨迹天气 APP 更新后若重新出现开屏广告、首页广告或 4～5 秒启动等待，优先按照本手册复现、抓包、差分定位，再修改插件。  
 > **适用范围**：iOS 墨迹天气 + Loon，使用 Loon **3.5.1（978）及以上**所支持的新版 `[Rewrite]` 语法；旧版本需先核实兼容性。  
 > **证据边界**：网络请求间隔 ≠ 屏幕真实停留时长；SDK 的“成功/展示”上报 ≠ 用户一定实际看到了广告。
 
 ## 0. 一分钟速查（以后遇到故障先看这里）
+
+**现行 V12（2026-12-14，待实机验证）**：[原订阅地址不变](https://raw.githubusercontent.com/hahapkpk/js/main/main/MoJiWeather_AdBlock_V10.lpx)；顶部气象科普候选字段过滤，补充墨迹专用开屏素材路径。回退至 [V11 固定快照](https://raw.githubusercontent.com/hahapkpk/js/fa3b76d29954d083d15f8da6819907a465e6c1df/main/MoJiWeather_AdBlock_V10.lpx)。以下历史版本名称保留作排障记录；V10 主分支路径现实际为 V12。
 
 **新实验 V10**：[MoJiWeather_AdBlock_V10.lpx](https://github.com/hahapkpk/js/blob/main/main/MoJiWeather_AdBlock_V10.lpx)；针对 `content-understand-strategy.sm.cn/hc_antou/` 精确图片替换，尚未经过手机实测。V9/V7 保留供回退。
 
@@ -409,3 +411,16 @@ request if ${url} ~= /^https:\/\/content-understand-strategy\.sm\.cn\/hc_antou\/
 5. 若启动重新变慢、出现黑屏/白屏、天气/定位/账号异常，立即停用 V10，回退 V9 或 V7。
 6. **后续分析重点**：`v2.log.moji.com/ad/data2/print` 中 `params.position`、`params.stat_type`、`params.is_local`、`params.ad_img_url`；按真实媒体地址做最小范围匹配，避免整域 `REJECT`。
 7. 原始 HTTP ZIP 含 Cookie、token、设备标识和可能的定位数据，不能直接上传公开仓库；本档案只存脱敏统计和路径模板。
+
+---
+
+## 12. 2026-12-14 科普轮播与 App Store 开屏复发：V12
+
+- 用户截图：天气首页顶部有“气象科普”轮播，标题含“冻到冒烟”；另有 App Store 节日游戏推广开屏，带 3 秒跳过。**本轮仅提供截图，没有当前抓包**，不能确定实际广告供应商、素材 URL、科普接口或缓存状态。
+- 更新前 `main/MoJiWeather_AdBlock_V10.lpx` 已是 2026-12-07 的 V11 内容（blob `bf6ab929c89dec0cac9d1c639c9c1b376468ebab`）；V11 关于 195 号日志的描述来自当时插件注释，本轮未重新验证 195 原包。V12 原订阅地址不变，固定提交 [`5d99edf8`](https://github.com/hahapkpk/js/blob/5d99edf823dc9c37b7f565a89b2926ea090b9526/main/MoJiWeather_AdBlock_V10.lpx)。
+- 历史 194 抓包实际存在 `mcscnf.api.moji.com/json/windex/getTopConfig`（configs 数组）、`mcscnf.api.moji.com/json/mcity/getMcityBanner`（banner 字段）、`meqt.api.moji.com/json/pinpoint/home_tips_v2`（topPic、midleTips、tips、upShow 等字段）。历史数据没有当前科普内容，故这些是候选入口。
+- V12 用内联 jq 只处理上述三个接口的 configs/banner/topPic/midleTips/tips，依据明确科普标签（气象科普、天气科普、独立科普标签）或当前标题“冻到冒烟”剔除条目；同时扩展原 entrance/list 的区域名称过滤。不会直接清空整个天气响应，也不直接修改 upShow、aiAlarmForecast、天气预警字段；仍须检查天气预警与正常顶部功能是否受影响。
+- 新增 `cdn.moji.com/adlink/splash/` 和 `ads.mojicdn.com` 的请求级 HTTP 204，后一主机追加 MITM。来源为公开既有去广告规则，并非本轮抓包实证：[专用 splash 路径](https://github.com/lbrachel/Surge/blob/master/SuRGE.conf)、[墨迹广告主机](https://github.com/vokins/ad/blob/main/ad.lsr)；保持 adlaunch DIRECT 及 V11 现有规则。不拦截苹果 App Store 域名。
+- 离线验证：历史 194 中 82 条上述三接口 JSON 经系统 jq 测试全部保持原样；3 个合成样本验证科普剔除、预警保留、空 banner 保持；5 个 URL 匹配样本通过。系统 jq 测试不能替代 Loon 内置实现及 iOS 真机验证。
+- 验收：更新原订阅、核对名称 V12，确保只启用一个墨迹插件，清理 App 缓存后冷启动 10–20 次；查看科普轮播、真实天气预警、开屏广告及实际耗时。如仍复发，立即抓取广告出现时间的 Loon HTTP ZIP，查 `v2.log.moji.com/ad/data2/print` 中 position=1、ad_img_url、is_local，并查上述三个首页接口的响应结构。不要仅凭截图扩大域名拦截。
+- 回退：如出现启动变慢或天气预警/功能异常，停用 V12，临时订阅 [V11 固定快照](https://raw.githubusercontent.com/hahapkpk/js/fa3b76d29954d083d15f8da6819907a465e6c1df/main/MoJiWeather_AdBlock_V10.lpx)。缓存素材可能仍展示；网络规则无法删除旧缓存。
