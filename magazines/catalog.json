@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 13:38:15",
+  "updated_at": "2026-12-20 13:19:37",
   "sources": [
     {
       "id": "economist",
@@ -1702,14 +1702,14 @@
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
-              "sha": "5bee570d22b7d438575c0116b0884af11c362130",
-              "size": 63878810
+              "sha": "3e4a073b526f5ffa66837c83d20e54ff7843f3d2",
+              "size": 63658763
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
-              "sha": "bede0893ca7f6f31b741d09a328f23a2ebefe033",
-              "size": 66072624
+              "sha": "61aa5287f0041d2e41791dcee5874a2e25a1437f",
+              "size": 65933988
             }
           }
         },
@@ -1719,14 +1719,14 @@
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
-              "sha": "08f805e28c88f097e23178d5c9054c4c0e2178ab",
-              "size": 20732784
+              "sha": "06d96c6bc568bc0e018fd4e16c7ac1dcb6ac309a",
+              "size": 20732810
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
-              "sha": "d2d2d4ed180fdb5c6c716b95dba6fb2e7a5f0588",
-              "size": 22637038
+              "sha": "6ab7719c7f56b4a0b6767f3602c84fe9e65b705b",
+              "size": 22789207
             }
           }
         },
