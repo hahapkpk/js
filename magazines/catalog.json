@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 13:19:37",
+  "updated_at": "2026-12-24 03:09:23",
   "sources": [
     {
       "id": "economist",
@@ -1697,18 +1697,35 @@
       "prefix": "TM/",
       "issues": [
         {
+          "date": "2026-12-28",
+          "files": {
+            "epub": {
+              "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-28/TM_2026-12-28.epub",
+              "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-28/TM_2026-12-28.epub",
+              "sha": "5d174a2cf7328a2bf905bd2ed54fe7a8451b076a",
+              "size": 37818743
+            },
+            "pdf": {
+              "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-28/TM_2026-12-28.pdf",
+              "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-28/TM_2026-12-28.pdf",
+              "sha": "952b222847b94d43c57823edcf0194b53b0721e3",
+              "size": 45060751
+            }
+          }
+        },
+        {
           "date": "2026-12-07",
           "files": {
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.epub",
-              "sha": "3e4a073b526f5ffa66837c83d20e54ff7843f3d2",
-              "size": 63658763
+              "sha": "c6c4ca18fd4b2bf864c3ed60a207bed3adf770ec",
+              "size": 63658730
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-12-07/TM_2026-12-07.pdf",
-              "sha": "61aa5287f0041d2e41791dcee5874a2e25a1437f",
+              "sha": "492d1b234d619ca923ae531a1384ce798bcf892f",
               "size": 65933988
             }
           }
@@ -1719,13 +1736,13 @@
             "epub": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.epub",
-              "sha": "06d96c6bc568bc0e018fd4e16c7ac1dcb6ac309a",
-              "size": 20732810
+              "sha": "d0e12594b55939f80f93361c501212e4c0716d4d",
+              "size": 20732799
             },
             "pdf": {
               "url": "https://raw.githubusercontent.com/Monkfishare/TIME_magazine/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
               "source_url": "https://github.com/Monkfishare/TIME_magazine/blob/main/TM/2026/2026-11-09/TM_2026-11-09.pdf",
-              "sha": "6ab7719c7f56b4a0b6767f3602c84fe9e65b705b",
+              "sha": "f92be1d11b389ad8ebb67e8313ddb09f0cb2d47e",
               "size": 22789207
             }
           }
